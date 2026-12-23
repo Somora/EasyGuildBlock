@@ -8,6 +8,6 @@ ignore:
   - .gitattributes
   - .gitignore
   - .pkgmeta
-  - CHANGELOG.md
-  - LICENSE
+  - Changelog.md
   - README.md
+  - tests

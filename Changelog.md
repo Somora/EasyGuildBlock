@@ -1,6 +1,12 @@
 # EasyGuildBlock Changelog
 All notable changes to this project will be documented in this file.
 
+## Version 1.14
+
+- Target Retail 12.1.7 (interface 120107); validated with mock regression tests, not in-game. Update existing Classic client interface values to their current builds.
+- Correct the case-sensitive packaging exclusion for the changelog; add login/API-availability regression checks.
+- Include the existing repository license and exclude development tests from the runtime package.
+
 ## Version 1.13 (2026-10-15):
 - Updated the Retail interface version to 120105 for WoW 12.1.5.
 - Updated the addon version to 1.13 across all client TOCs.
