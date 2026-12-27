@@ -1,6 +1,12 @@
 # EasyGuildBlock Changelog
 All notable changes to this project will be documented in this file.
 
+## Version 1.15
+
+- Add temporary invitation allowance with /egb allow [minutes], default 5.
+- Persist an absolute expiry per character; restore blocking when expired or via /egb block.
+- Add status/help and mock tests for reload, expired timestamps, invalid durations and unavailable APIs.
+
 ## Version 1.14
 
 - Target Retail 12.1.7 (interface 120107); validated with mock regression tests, not in-game. Update existing Classic client interface values to their current builds.

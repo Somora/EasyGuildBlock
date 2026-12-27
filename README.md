@@ -6,7 +6,7 @@ The EasyGuildBlock addon is a lightweight World of Warcraft addon that automatic
 ## Features
 * Automatically blocks guild invites upon logging into the game.
 * Helps reduce unwanted interruptions while playing.
-* Simple, no-configuration addon — install and forget.
+* Simple default behavior — install and forget. Optional timed invitation allowance via slash commands.
 
 ## Installation
 * Download the Addon: Download the ZIP file containing the addon.
@@ -16,7 +16,18 @@ The EasyGuildBlock addon is a lightweight World of Warcraft addon that automatic
 * Enable Addon: Ensure that "EasyGuildBlock" is checked in the AddOns list on the character select screen.
 
 ## Usage
-Once installed and enabled, the EasyGuildBlock addon will automatically block all incoming guild invitations every time you log into the game. No user interaction or configuration is required.
+By default, the addon automatically blocks incoming guild invitations every time you log into the game. No configuration is required unless you want to temporarily accept invites.
+
+### Temporary invites
+
+- `/egb allow` allows guild invitations for five minutes.
+- `/egb allow 10` allows them for ten minutes (1–60 whole minutes).
+- `/egb block` immediately cancels the allowance and restores blocking.
+- `/egb status` displays the configured allowance; `/easyguildblock` is another command prefix.
+
+The expiry is saved per character as an absolute timestamp. Reloading or logging in before expiry resumes the remaining time rather than restarting it. Login after expiry restores blocking; a missing or invalid clock prevents an allowance. While online the expiry is checked approximately once per second; there is no active timer outside the allowance. The addon uses the original Blizzard guild-invite setter and verifies the state when a getter is available; if the API refuses a change, it reports that rather than claiming success. Always check the in-game setting if an API failure occurs.
+
+Run `lua tests/smoke.lua` from the repository root for offline mock checks of login, expiry, reload, invalid states, temporary allowance and the manual block. Live invitations require in-game verification.
 
 ## WoW Forever compatibility
 The addon targets the WoW Forever live interface `16001` (client 1.60.1). The package includes `EasyGuildBlock_Camelot.toc`, and the base TOC also declares interface `16001` alongside Retail as a loading fallback.
